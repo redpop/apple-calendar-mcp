@@ -7,21 +7,21 @@
     "url": "https://github.com/redpop/apple-calendar-mcp",
     "source": "github"
   },
-  "version": "0.3.0",
+  "version": "0.3.1",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@redpop/apple-calendar-mcp",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "transport": {
         "type": "stdio"
       }
     },
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/redpop/apple-calendar-mcp/releases/download/v0.3.0/apple-calendar-mcp-0.3.0.mcpb",
-      "version": "0.3.0",
+      "identifier": "https://github.com/redpop/apple-calendar-mcp/releases/download/v0.3.1/apple-calendar-mcp-0.3.1.mcpb",
+      "version": "0.3.1",
       "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
       "transport": {
         "type": "stdio"
