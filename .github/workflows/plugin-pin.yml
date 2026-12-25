@@ -58,7 +58,8 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/plugin-pin.mjs apply "$VERSION"
-          npm ci
+          # --force: ohne das lehnt npm ci das Paket wegen "os": ["darwin"] auf Linux ab (EBADPLATFORM).
+          npm ci --force
           # PRs mit GITHUB_TOKEN loesen ci.yml nicht aus; die Plugin-Pruefungen laufen deshalb hier.
           npx vitest run tests/plugin.test.ts
 
