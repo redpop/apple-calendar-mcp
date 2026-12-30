@@ -122,17 +122,23 @@ follows the moving path and updates re-prompt, but the server works.
 
 ## Code signing
 
-`swift/build.sh` uses a Developer ID certificate when one is installed and
-falls back to ad-hoc signing otherwise. The difference matters:
+`swift/build.sh` uses the identity in `CODESIGN_IDENTITY`, otherwise the first
+Apple Development certificate it finds, and falls back to ad-hoc signing. It
+accepts a Developer ID only in CI (`CI=true`) and stops with an error anywhere
+else, so a local build never uses the release key. The difference matters:
 
 - **Ad-hoc** binds the grant to the code hash, which changes on every build.
   A rebuilt binary looks like a different, ungranted program, and macOS
   refuses it *silently*, without offering a dialog.
+- **Apple Development** is for local builds. The signature stays the same
+  across rebuilds, so the grant does not depend on the code hash. It is a
+  different identity from the release's, so macOS may ask again when you switch
+  between a local build and a released one.
 - **Developer ID** survives rebuilds. Released binaries are signed this way,
   which is why an update never costs a second permission dialog.
 
-Developer ID signing enables the hardened runtime, and with it macOS demands
-the `com.apple.security.personal-information.calendars` entitlement before it
+Signing with either certificate enables the hardened runtime, and with it
+macOS demands the `com.apple.security.personal-information.calendars` entitlement before it
 will consider a calendar request at all — without it the request is refused
 with no dialog, even right after a `tccutil reset`.
 `swift/calendar-helper.entitlements` declares exactly that.
