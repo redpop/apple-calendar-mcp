@@ -73,12 +73,14 @@ codesign -dv "$HOME/Library/Application Support/apple-calendar-mcp/bin/calendar-
 
 `Identifier=io.github.apple-calendar-mcp.calendar-helper` is set either way.
 What matters is whether a `TeamIdentifier` line is also present: if it is,
-you're on the Developer ID path and the grant should survive rebuilds; if
+the helper is signed with a certificate (Developer ID for releases, Apple
+Development for local builds) and the grant should survive rebuilds; if
 there's no `TeamIdentifier` line (or it says `not set`), you're on ad-hoc
 signing, and re-granting after every `./swift/build.sh` is expected
-behavior, not a bug — get a Developer ID certificate if you want it to stop.
+behavior, not a bug — create an Apple Development certificate in Xcode if you
+want it to stop. `build.sh` picks it up on its own.
 
-Developer ID signing also enables the hardened runtime, which demands the
+Signing with a certificate also enables the hardened runtime, which demands the
 `com.apple.security.personal-information.calendars` entitlement
 (`swift/calendar-helper.entitlements`) before macOS will even consider a
 calendar request — without it, the request is refused with no dialog at

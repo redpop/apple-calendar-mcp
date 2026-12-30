@@ -197,9 +197,9 @@ npm install && npm run build && ./swift/build.sh
 ```
 
 Then point your client at `dist/index.js` with `node` instead of using `npx`.
-Without a Developer ID certificate the helper is signed ad-hoc, and macOS
-then ties the calendar grant to the exact build — expect a new permission
-dialog after every rebuild.
+The build signs the helper with your Apple Development certificate if you have
+one. Without it the helper is signed ad-hoc, and macOS then ties the calendar
+grant to the exact build — expect a new permission dialog after every rebuild.
 
 ## Learn more
 

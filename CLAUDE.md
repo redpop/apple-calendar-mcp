@@ -65,9 +65,9 @@ Tool `annotations` are functional: `readOnlyHint: true` is what lets a host run 
 
 ## Code signing
 
-`swift/build.sh` uses a Developer ID certificate when one exists, otherwise ad-hoc. This is not cosmetic: ad-hoc binds the TCC grant to the code hash, so every rebuild silently invalidates it and macOS then refuses without showing a dialog. A Developer ID signature is what makes a grant survive rebuilds at all.
+`swift/build.sh` uses `CODESIGN_IDENTITY`, otherwise the first Apple Development certificate, otherwise ad-hoc. This is not cosmetic: ad-hoc binds the TCC grant to the code hash, so every rebuild silently invalidates it and macOS then refuses without showing a dialog. A certificate signature is what makes a grant survive rebuilds at all.
 
-Developer ID signing happens only in CI (`release.yml`, `release-candidate.yml`, see `docs/releasing.md`), where `CODESIGN_IDENTITY` forces it so a missing certificate fails instead of falling back to ad-hoc. A local machine may have a Developer ID in its keychain that `build.sh` would pick on its own; agents build with `CODESIGN_IDENTITY="Apple Development: Martin Alker (6GT7DQZYME)" ./swift/build.sh` instead. Notarization uses the App Store Connect API key; the helper is a bare binary and cannot be stapled.
+Developer ID signing happens only in CI (`release.yml`, `release-candidate.yml`, see `docs/releasing.md`), where `CODESIGN_IDENTITY` forces it so a missing certificate fails instead of falling back to ad-hoc. `build.sh` refuses a Developer ID unless `CI=true` and never picks one on its own; agents do not set `CI=true` locally to get around that. `tests/buildSigning.test.ts` covers the choice. Notarization uses the App Store Connect API key; the helper is a bare binary and cannot be stapled.
 
 **What the grant binds to, measured in ACM-5:**
 
