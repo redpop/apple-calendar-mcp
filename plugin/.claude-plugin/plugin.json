@@ -1,7 +1,7 @@
 {
   "name": "apple-calendar-mcp",
   "displayName": "Apple Calendar MCP",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Read, create, update and delete Apple Calendar events on macOS, and find free time. Calendar access goes to a small signed helper, not to Claude.",
   "author": {
     "name": "Martin Alker",
@@ -26,7 +26,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@redpop/apple-calendar-mcp@0.3.0"
+        "@redpop/apple-calendar-mcp@0.3.1"
       ]
     }
   }
